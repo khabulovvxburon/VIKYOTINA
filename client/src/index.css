@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Press Start 2P', monospace;
+  background-color: #1A1A1A;
+  color: #FFFFFF;
+  min-height: 100vh;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #2D2D2D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5C9E6F;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3D8B40;
+}
+
+@layer components {
+  .pixel-border {
+    box-shadow: 
+      inset -2px -2px 0 #3D3D3D,
+      inset 2px 2px 0 #555555,
+      inset -1px -1px 0 #1A1A1A,
+      inset 1px 1px 0 #404040;
+  }
+
+  .pixel-border-inset {
+    box-shadow: 
+      inset 2px 2px 0 #3D3D3D,
+      inset -2px -2px 0 #1A1A1A;
+  }
+
+  .btn-minecraft {
+    @apply px-4 py-2 font-pixel text-xs uppercase tracking-wider;
+    @apply bg-minecraft-grass text-white;
+    @apply border-2 border-gray-700;
+    box-shadow: 
+      inset -2px -2px 0 #3D8B40,
+      inset 2px 2px 0 #7BC49B,
+      4px 4px 0 #000;
+    transition: all 0.1s;
+  }
+
+  .btn-minecraft:hover {
+    @apply bg-minecraft-grass-dark;
+    transform: translate(-2px, -2px);
+    box-shadow: 
+      inset -2px -2px 0 #2D6B30,
+      inset 2px 2px 0 #5C9E6F,
+      6px 6px 0 #000;
+  }
+
+  .btn-minecraft:active {
+    transform: translate(2px, 2px);
+    box-shadow: 
+      inset 2px 2px 0 #3D8B40,
+      inset -2px -2px 0 #7BC49B,
+      2px 2px 0 #000;
+  }
+
+  .btn-minecraft-red {
+    @apply btn-minecraft bg-minecraft-redstone;
+  }
+
+  .btn-minecraft-red:hover {
+    @apply bg-red-700;
+  }
+
+  .btn-minecraft-gold {
+    @apply btn-minecraft bg-minecraft-gold text-black;
+  }
+
+  .input-minecraft {
+    @apply w-full px-3 py-2 font-pixel text-xs;
+    @apply bg-dark-card border-2 border-gray-600 text-white;
+    box-shadow: 
+      inset 2px 2px 0 #1A1A1A,
+      inset -2px -2px 0 #404040;
+  }
+
+  .input-minecraft:focus {
+    @apply outline-none border-minecraft-grass;
+    box-shadow: 
+      inset 2px 2px 0 #1A1A1A,
+      inset -2px -2px 0 #404040,
+      0 0 10px rgba(92, 158, 111, 0.5);
+  }
+
+  .card-minecraft {
+    @apply bg-dark-card border-2 border-gray-700;
+    box-shadow: 4px 4px 0 #000;
+  }
+
+  .card-minecraft-inset {
+    @apply bg-dark-bg border-2 border-gray-700;
+    box-shadow: 
+      inset 2px 2px 0 #1A1A1A,
+      inset -2px -2px 0 #404040;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px #5C9E6F, 0 0 10px #5C9E6F; }
+  50% { box-shadow: 0 0 20px #5C9E6F, 0 0 30px #5C9E6F; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700; }
+  50% { box-shadow: 0 0 20px #FFD700, 0 0 40px #FFD700; }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 1s ease-in-out infinite;
+}
+
+/* Custom button variants */
+.btn-minecraft-gold {
+  @apply btn-minecraft bg-minecraft-gold text-black;
+}
+
+.btn-minecraft-gold:hover {
+  @apply bg-yellow-600;
+}
+
+.btn-minecraft-diamond {
+  @apply btn-minecraft bg-minecraft-diamond text-black;
+}
+
+.btn-minecraft-diamond:hover {
+  @apply bg-cyan-400;
+}
+
+.btn-minecraft-red {
+  @apply btn-minecraft bg-minecraft-redstone;
+}
+
+.btn-minecraft-red:hover {
+  @apply bg-red-700;
+}
+
+.btn-minecraft-green {
+  @apply btn-minecraft bg-minecraft-grass text-white;
+}
+
+.btn-minecraft-green:hover {
+  @apply bg-minecraft-grass-dark;
+}
+
+.btn-minecraft-primary {
+  @apply px-6 py-3 font-pixel text-sm text-black uppercase tracking-wider;
+  @apply bg-minecraft-gold border-4 border-yellow-800;
+  box-shadow: 
+    inset -3px -3px 0 #D4AF37,
+    inset 3px 3px 0 #FFD700,
+    6px 6px 0 #000;
+  transition: all 0.1s;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.btn-minecraft-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 
+    inset -3px -3px 0 #B8941F,
+    inset 3px 3px 0 #FFEA00,
+    8px 8px 0 #000;
+}
+
+.btn-minecraft-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 
+    inset 3px 3px 0 #D4AF37,
+    inset -3px -3px 0 #FFD700,
+    4px 4px 0 #000;
+}
+
+.btn-minecraft-secondary {
+  @apply px-6 py-3 font-pixel text-sm text-white uppercase tracking-wider;
+  @apply bg-minecraft-diamond border-4 border-cyan-800;
+  box-shadow: 
+    inset -3px -3px 0 #00979D,
+    inset 3px 3px 0 #7DF9FF,
+    6px 6px 0 #000;
+  transition: all 0.1s;
+}
+
+.btn-minecraft-secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 
+    inset -3px -3px 0 #007A7F,
+    inset 3px 3px 0 #9FFFFF,
+    8px 8px 0 #000;
+}
+
+.btn-minecraft-secondary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 
+    inset 3px 3px 0 #00979D,
+    inset -3px -3px 0 #7DF9FF,
+    4px 4px 0 #000;
+}

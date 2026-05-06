@@ -1,0 +1,7 @@
+{
+  "correct": "https://assets.mixkit.co/sfx/preview/mixkit-arcade-score-interface-217.mp3",
+  "wrong": "https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3",
+  "timer": "https://assets.mixkit.co/sfx/preview/mixkit-clock-tick-every-second-294.mp3",
+  "win": "https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3",
+  "click": "https://assets.mixkit.co/sfx/preview/mixkit-modern-technology-select-3124.mp3"
+}
